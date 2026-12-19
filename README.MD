@@ -13,15 +13,78 @@ A lightweight, zero-dependency command-line utility built in Rust for quick math
 - **Text Printing:** Echo arguments directly to the terminal.
 - **Greetings & Version Info:** Simple `hi` / `hello` check and a `--version` flag synced with `Cargo.toml`.
 
-## Prerequisites
-
-- [Rust & Cargo](https://www.rust-lang.org/tools/install) installed on your system.
-
 ## Installation
 
-Clone the repository and install the binary globally using Cargo:
+### Option 1: Download Pre-built Binary (No Rust Required)
+
+Download the latest binary for your OS from the [Releases](https://github.com/woott07/rust-cli-toolkit/releases/latest) page:
+
+- **macOS (Apple Silicon — M1/M2/M3/M4):** `rtr-aarch64-apple-darwin.tar.gz`
+- **macOS (Intel):** `rtr-x86_64-apple-darwin.tar.gz`
+- **Linux (x86_64):** `rtr-x86_64-unknown-linux-gnu.tar.gz`
+- **Windows (x86_64):** `rtr-x86_64-pc-windows-msvc.zip`
+
+**macOS / Linux:**
+```bash
+tar -xzf rtr-*.tar.gz
+sudo mv rtr /usr/local/bin/
+rtr --version
+```
+
+**Windows (PowerShell):**
+1. Extract the `.zip` archive.
+2. Move `rtr.exe` to a folder in your system `PATH` (or run `.\rtr.exe` directly from the extracted folder).
+
+---
+
+### Option 2: Build from Source (Requires Rust & Cargo)
+
+If you have [Rust & Cargo](https://www.rust-lang.org/tools/install) installed:
 
 ```bash
 git clone [https://github.com/woott07/rust-cli-toolkit.git](https://github.com/woott07/rust-cli-toolkit.git)
 cd rust-cli-toolkit
 cargo install --path .
+```
+
+This compiles a release build and places `rtr` in `~/.cargo/bin` (macOS/Linux) or `%USERPROFILE%\.cargo\bin` (Windows).
+
+## Usage
+
+### General
+```bash
+rtr --version            # Print current version (also -v, -V)
+rtr help                 # Show usage guide
+rtr hi                   # Output: hello back
+rtr print -- hello world # Output: hello world
+```
+
+### File Operations
+```bash
+rtr cp notes.txt backup/                 # Copy a file or folder (recursive)
+rtr mv notes.txt archive/                # Move a file or folder (works across drives)
+rtr rnm old.txt new.txt                  # Rename a file or folder
+rtr del archive/old.txt                  # Permanently delete a file, folder, or symlink
+```
+
+> **Note:** `rtr del` permanently deletes files and directories (bypassing the system Trash). Double-check paths before running it.
+
+### Math Operations
+Supports inline (`5+1`) or space-separated (`5 1`) arguments:
+
+```bash
+rtr sum 5+1              # Output: 6
+rtr sub -5-3             # Output: -8
+rtr mul 3 7              # Output: 21  (or wrap in quotes: rtr mul "3*7")
+rtr dev 10/4             # Output: 2.5 (also supports `div`)
+rtr flor 10/4            # Output: 2   (also supports `floor`)
+```
+
+## Updating & Uninstalling
+
+- **Pre-built binary:** Download the newest archive from [Releases](https://github.com/woott07/rust-cli-toolkit/releases/latest) and replace the old binary (or delete `/usr/local/bin/rtr` to uninstall).
+- **Cargo install:**
+  ```bash
+  cargo install --path .   # Update
+  cargo uninstall rtr      # Uninstall
+  ```
