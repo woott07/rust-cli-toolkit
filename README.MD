@@ -15,29 +15,34 @@ A lightweight, zero-dependency command-line utility built in Rust for quick math
 
 ## Installation
 
-### Option 1: Download Pre-built Binary (No Rust Required)
+### Option 1: Quick Install (No Rust Required)
 
-Download the latest binary for your OS from the [Releases](https://github.com/woott07/rust-cli-toolkit/releases/latest) page:
+Automatically downloads and installs the latest pre-built binary for your OS:
+
+**macOS & Linux:**
+```bash
+curl -fsSL [https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/install.sh](https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/install.sh) | sh
+```
+
+**Windows (PowerShell):**
+```powershell
+irm [https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/install.ps1](https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/install.ps1) | iex
+```
+
+---
+
+### Option 2: Manual Download
+
+Download the latest archive for your OS from the [Releases](https://github.com/woott07/rust-cli-toolkit/releases/latest) page:
 
 - **macOS (Apple Silicon — M1/M2/M3/M4):** `rtr-aarch64-apple-darwin.tar.gz`
 - **macOS (Intel):** `rtr-x86_64-apple-darwin.tar.gz`
 - **Linux (x86_64):** `rtr-x86_64-unknown-linux-gnu.tar.gz`
 - **Windows (x86_64):** `rtr-x86_64-pc-windows-msvc.zip`
 
-**macOS / Linux:**
-```bash
-tar -xzf rtr-*.tar.gz
-sudo mv rtr /usr/local/bin/
-rtr --version
-```
-
-**Windows (PowerShell):**
-1. Extract the `.zip` archive.
-2. Move `rtr.exe` to a folder in your system `PATH` (or run `.\rtr.exe` directly from the extracted folder).
-
 ---
 
-### Option 2: Build from Source (Requires Rust & Cargo)
+### Option 3: Build from Source (Requires Rust & Cargo)
 
 If you have [Rust & Cargo](https://www.rust-lang.org/tools/install) installed:
 
@@ -82,9 +87,13 @@ rtr flor 10/4            # Output: 2   (also supports `floor`)
 
 ## Updating & Uninstalling
 
-- **Pre-built binary:** Download the newest archive from [Releases](https://github.com/woott07/rust-cli-toolkit/releases/latest) and replace the old binary (or delete `/usr/local/bin/rtr` to uninstall).
+- **Quick Install:** Re-run the install command above to update to the latest version. To uninstall, delete `/usr/local/bin/rtr` (macOS/Linux) or `%LOCALAPPDATA%\rtr` (Windows).
 - **Cargo install:**
   ```bash
   cargo install --path .   # Update
   cargo uninstall rtr      # Uninstall
   ```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
