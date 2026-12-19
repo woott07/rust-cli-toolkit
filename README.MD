@@ -19,6 +19,6 @@ A lightweight, zero-dependency command-line utility built in Rust for quick math
 Clone the repository and install the binary globally using Cargo:
 
 ```bash
-git clone <your-repo-url>
-cd <your-repo-folder>
-cargo install --path .
+git clone https://github.com/woott07/rust-cli-toolkit.git
+cd rust-cli-toolkit
+cargo install --path . 
