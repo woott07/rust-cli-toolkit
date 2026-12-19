@@ -21,12 +21,12 @@ Automatically downloads and installs the latest pre-built binary for your OS:
 
 **macOS & Linux:**
 ```bash
-curl -fsSL [https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/install.sh](https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/install.sh) | sh
+curl -fsSL [https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.sh](https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.sh) | sh
 ```
 
 **Windows (PowerShell):**
 ```powershell
-irm [https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/install.ps1](https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/install.ps1) | iex
+irm [https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.ps1](https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.ps1) | iex
 ```
 
 ---
