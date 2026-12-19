@@ -1,14 +1,17 @@
 # rtr
 
-A lightweight, zero-dependency command-line utility built in Rust for quick math operations, printing text, and renaming files.
+A lightweight, zero-dependency command-line utility built in Rust for quick math operations, text printing, and cross-platform file management.
 
 ## Features
 
-- **Greetings:** Simple `hi` / `hello` response check.
+- **File Operations (`cp`, `mv`, `rnm`, `del`):**
+  - Copy files, directories (recursively), and symlinks—with built-in protection against self-overwrites and copying a folder into itself.
+  - Move files and folders seamlessly, with automatic copy-and-delete fallback across different drives/filesystems.
+  - Rename files and directories directly.
+  - Permanently delete files, directories, and broken symlinks.
+- **Quick Math:** Addition, subtraction, multiplication, division, and floor division (supports inline `5+1`, negative numbers like `-5-3`, and space-separated `5 1` formats).
 - **Text Printing:** Echo arguments directly to the terminal.
-- **File Renaming:** Rename or move files using standard `/` paths across macOS and Windows.
-- **Quick Math:** Addition, subtraction, multiplication, division, and floor division (supports both inline `5+1` and space-separated `5 1` formats).
-- **Version Info:** Built-in `--version` flag synced with `Cargo.toml`.
+- **Greetings & Version Info:** Simple `hi` / `hello` check and a `--version` flag synced with `Cargo.toml`.
 
 ## Prerequisites
 
@@ -19,6 +22,6 @@ A lightweight, zero-dependency command-line utility built in Rust for quick math
 Clone the repository and install the binary globally using Cargo:
 
 ```bash
-git clone https://github.com/woott07/rust-cli-toolkit.git
+git clone [https://github.com/woott07/rust-cli-toolkit.git](https://github.com/woott07/rust-cli-toolkit.git)
 cd rust-cli-toolkit
-cargo install --path . 
+cargo install --path .
