@@ -21,12 +21,12 @@ Automatically downloads and installs the latest pre-built binary for your OS:
 
 **macOS & Linux:**
 ```bash
-curl -fsSL [https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.sh](https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.sh) | sh
+curl -fsSL https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.sh | sh
 ```
 
 **Windows (PowerShell):**
 ```powershell
-irm [https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.ps1](https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.ps1) | iex
+irm https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.ps1 | iex
 ```
 
 ---
@@ -47,7 +47,7 @@ Download the latest archive for your OS from the [Releases](https://github.com/w
 If you have [Rust & Cargo](https://www.rust-lang.org/tools/install) installed:
 
 ```bash
-git clone [https://github.com/woott07/rust-cli-toolkit.git](https://github.com/woott07/rust-cli-toolkit.git)
+git clone https://github.com/woott07/rust-cli-toolkit.git
 cd rust-cli-toolkit
 cargo install --path .
 ```
