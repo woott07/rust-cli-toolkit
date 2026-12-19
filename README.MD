@@ -21,12 +21,12 @@ Automatically downloads and installs the latest pre-built binary for your OS:
 
 **macOS & Linux:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.sh | sh
+curl -fsSL [https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.sh](https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.sh) | sh
 ```
 
 **Windows (PowerShell):**
 ```powershell
-irm https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.ps1 | iex
+irm [https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.ps1](https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.ps1) | iex
 ```
 
 ---
@@ -47,7 +47,7 @@ Download the latest archive for your OS from the [Releases](https://github.com/w
 If you have [Rust & Cargo](https://www.rust-lang.org/tools/install) installed:
 
 ```bash
-git clone https://github.com/woott07/rust-cli-toolkit.git
+git clone [https://github.com/woott07/rust-cli-toolkit.git](https://github.com/woott07/rust-cli-toolkit.git)
 cd rust-cli-toolkit
 cargo install --path .
 ```
@@ -87,12 +87,35 @@ rtr flor 10/4            # Output: 2   (also supports `floor`)
 
 ## Updating & Uninstalling
 
-- **Quick Install:** Re-run the install command above to update to the latest version. To uninstall, delete `/usr/local/bin/rtr` (macOS/Linux) or `%LOCALAPPDATA%\rtr` (Windows).
-- **Cargo install:**
+### Updating
+- **Quick Install:** Re-run the install command for your OS above to overwrite with the latest version.
+- **Cargo Install:**
   ```bash
-  cargo install --path .   # Update
-  cargo uninstall rtr      # Uninstall
+  cargo install --path .
   ```
+
+### Uninstalling
+
+**macOS & Linux (Quick Install):**
+```bash
+sudo rm /usr/local/bin/rtr
+```
+
+**Windows (PowerShell — Quick Install):**
+```powershell
+Remove-Item -Recurse -Force "$env:LOCALAPPDATA\rtr"
+```
+*(Optional — remove `rtr` from your User `PATH` as well:)*
+```powershell
+$p = [Environment]::GetEnvironmentVariable("Path", "User")
+$new = ($p -split ';' | Where-Object { $_ -ne "$env:LOCALAPPDATA\rtr" }) -join ';'
+[Environment]::SetEnvironmentVariable("Path", $new, "User")
+```
+
+**Cargo Install:**
+```bash
+cargo uninstall rtr
+```
 
 ## License
 
