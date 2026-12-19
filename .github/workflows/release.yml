@@ -1,0 +1,64 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*" # Triggers on any tag starting with 'v' (e.g., v0.2.0)
+
+permissions:
+  contents: write # Allows this workflow to create GitHub Releases and upload files
+
+jobs:
+  build-and-release:
+    name: Build (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: aarch64-apple-darwin # macOS Apple Silicon (M1/M2/M3/M4)
+            ext: ""
+          - os: macos-latest
+            target: x86_64-apple-darwin # macOS Intel (cross-compiled)
+            ext: ""
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu # Linux
+            ext: ""
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc # Windows
+            ext: ".exe"
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Build release binary
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - name: Package binary (macOS / Linux)
+        if: runner.os != 'Windows'
+        run: |
+          tar -czf rtr-${{ matrix.target }}.tar.gz \
+            -C target/${{ matrix.target }}/release rtr
+
+      - name: Package binary (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Compress-Archive `
+            -Path target/${{ matrix.target }}/release/rtr.exe `
+            -DestinationPath rtr-${{ matrix.target }}.zip
+
+      - name: Publish to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            rtr-${{ matrix.target }}.tar.gz
+            rtr-${{ matrix.target }}.zip
