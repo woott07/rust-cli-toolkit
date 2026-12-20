@@ -2,6 +2,7 @@ use std::env;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
+use std::process::Command;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
@@ -45,7 +46,12 @@ fn main() {
         "-v" | "-V" | "--version" => {
             println!("{} {}", env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"));
         }
-        // File operations (must stay above the catch-all help arm)
+        "update" => {
+            if let Err(e) = cmd_update() {
+                eprintln!("Error: {}", e);
+                std::process::exit(1);
+            }
+        }
         "cp" => run_copy(rest),
         "mv" => run_move(rest),
         "rnm" => run_rename(rest),
@@ -308,4 +314,39 @@ fn run_delete(args: &[String]) {
         Ok(_) => println!("Deleted '{}'", target.display()),
         Err(e) => eprintln!("Failed to delete: {}", e),
     }
+}
+
+fn cmd_update() -> Result<(), String> {
+    println!("Updating rtr to the latest version...");
+
+    #[cfg(unix)]
+    {
+        let status = Command::new("sh")
+            .args([
+                "-c",
+                "curl -fsSL https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.sh | sh",
+            ])
+            .status()
+            .map_err(|e| format!("Failed to run updater: {}", e))?;
+
+        if !status.success() {
+            return Err("Update failed. Check your internet connection or permissions.".into());
+        }
+    }
+
+    #[cfg(windows)]
+    {
+        Command::new("powershell")
+            .args([
+                "-NoProfile",
+                "-Command",
+                "Start-Sleep -Seconds 1; irm https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.ps1 | iex",
+            ])
+            .spawn()
+            .map_err(|e| format!("Failed to launch updater: {}", e))?;
+
+        println!("Updater started in background. Re-run 'rtr --version' in a few seconds.");
+    }
+
+    Ok(())
 }
