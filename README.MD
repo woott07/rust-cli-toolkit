@@ -10,6 +10,7 @@ A lightweight, zero-dependency command-line utility built in Rust for quick math
   - Rename files and directories directly.
   - Permanently delete files, directories, and broken symlinks.
 - **Quick Math:** Addition, subtraction, multiplication, division, and floor division (supports inline `5+1`, negative numbers like `-5-3`, and space-separated `5 1` formats).
+- **Self-Updating (`update`):** Update `rtr` to the latest release directly from the terminal.
 - **Text Printing:** Echo arguments directly to the terminal.
 - **Greetings & Version Info:** Simple `hi` / `hello` check and a `--version` flag synced with `Cargo.toml`.
 
@@ -59,6 +60,7 @@ This compiles a release build and places `rtr` in `~/.cargo/bin` (macOS/Linux) o
 ### General
 ```bash
 rtr --version            # Print current version (also -v, -V)
+rtr update               # Update rtr to the latest release
 rtr help                 # Show usage guide
 rtr hi                   # Output: hello back
 rtr print -- hello world # Output: hello world
@@ -88,11 +90,12 @@ rtr flor 10/4            # Output: 2   (also supports `floor`)
 ## Updating & Uninstalling
 
 ### Updating
-- **Quick Install:** Re-run the install command for your OS above to overwrite with the latest version.
-- **Cargo Install:**
-  ```bash
-  cargo install --path .
-  ```
+Run the built-in self-updater:
+```bash
+rtr update
+```
+
+*(If you installed via Cargo from source, run `git pull && cargo install --path .` instead.)*
 
 ### Uninstalling
 
