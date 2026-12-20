@@ -316,8 +316,84 @@ fn run_delete(args: &[String]) {
     }
 }
 
+fn get_latest_version() -> Result<String, String> {
+    #[cfg(unix)]
+    let output = Command::new("curl")
+        .args([
+            "-fsSL",
+            "-o",
+            "/dev/null",
+            "-w",
+            "%{url_effective}",
+            "https://github.com/woott07/rust-cli-toolkit/releases/latest",
+        ])
+        .output()
+        .map_err(|e| format!("Failed to check for updates: {}", e))?;
+
+    #[cfg(windows)]
+    let output = Command::new("powershell")
+        .args([
+            "-NoProfile",
+            "-Command",
+            "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; ([Net.WebRequest]::Create('https://github.com/woott07/rust-cli-toolkit/releases/latest').GetResponse()).ResponseUri.AbsoluteUri",
+        ])
+        .output()
+        .map_err(|e| format!("Failed to check for updates: {}", e))?;
+
+    if !output.status.success() {
+        return Err("Could not reach GitHub to check for updates.".into());
+    }
+
+    let raw = String::from_utf8_lossy(&output.stdout).trim().to_string();
+    let tag = raw.rsplit('/').next().unwrap_or(&raw);
+    let version = tag.trim_start_matches('v').to_string();
+
+    if version.is_empty() || version == "releases" {
+        return Err("No published releases found.".into());
+    }
+
+    Ok(version)
+}
+
+fn parse_semver(v: &str) -> Option<(u64, u64, u64)> {
+    let clean = v.trim().trim_start_matches('v');
+    let mut parts = clean.split('.');
+    let major = parts.next()?.parse().ok()?;
+    let minor = parts.next()?.parse().ok()?;
+    let patch = parts.next()?.split('-').next()?.parse().ok()?;
+    Some((major, minor, patch))
+}
+
+fn is_cargo_install() -> bool {
+    std::env::current_exe()
+        .ok()
+        .map(|p| p.components().any(|c| c.as_os_str() == ".cargo"))
+        .unwrap_or(false)
+}
+
 fn cmd_update() -> Result<(), String> {
-    println!("Updating rtr to the latest version...");
+    if is_cargo_install() {
+        return Err(
+            "Cargo install detected. Update via: git pull && cargo install --path .".into(),
+        );
+    }
+
+    let current = env!("CARGO_PKG_VERSION");
+    let latest = get_latest_version()?;
+
+    match (parse_semver(current), parse_semver(&latest)) {
+        (Some(curr_ver), Some(lat_ver)) if lat_ver <= curr_ver => {
+            println!("Already up to date (v{}).", current);
+            return Ok(());
+        }
+        (None, _) | (_, None) if latest == current => {
+            println!("Already up to date (v{}).", current);
+            return Ok(());
+        }
+        _ => {}
+    }
+
+    println!("Updating v{} -> v{}...", current, latest);
 
     #[cfg(unix)]
     {
@@ -337,15 +413,15 @@ fn cmd_update() -> Result<(), String> {
     #[cfg(windows)]
     {
         Command::new("powershell")
-            .args([
-                "-NoProfile",
-                "-Command",
-                "Start-Sleep -Seconds 1; irm https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.ps1 | iex",
-            ])
-            .spawn()
-            .map_err(|e| format!("Failed to launch updater: {}", e))?;
+                .args([
+                    "-NoProfile",
+                    "-Command",
+                    "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Start-Sleep -Seconds 1; irm https://raw.githubusercontent.com/woott07/rust-cli-toolkit/main/installer/install.ps1 | iex",
+                ])
+                .spawn()
+                .map_err(|e| format!("Failed to launch updater: {}", e))?;
 
-        println!("Updater started in background. Re-run 'rtr --version' in a few seconds.");
+        println!("Updater started. Run 'rtr --version' in a few seconds.");
     }
 
     Ok(())
